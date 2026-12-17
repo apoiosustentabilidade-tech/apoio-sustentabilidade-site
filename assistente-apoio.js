@@ -1,7 +1,7 @@
 
 /* ==================================================
    APOIO SUSTENTABILIDADE
-   ASSISTENTE VIRTUAL V3 PREMIUM
+   ASSISTENTE VIRTUAL V3.1 PREMIUM — APOIO EXPRESS
    ================================================== */
 
 (function () {
@@ -35,6 +35,8 @@
             voltar: '<path d="m12 5-7 7 7 7M5 12h14"/>',
 
             email: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 6 9 7 9-7"/>',
+
+            express: '<path d="M12 2C9 7 5 11 5 15a7 7 0 0 0 14 0c0-4-4-8-7-13Z"/><path d="M8 15a4 4 0 0 0 4 4"/>',
 
             inicio: '<path d="m3 10 9-7 9 7M5 9v12h14V9M9 21v-7h6v7"/>'
 
@@ -330,6 +332,13 @@
                 ],
 
                 [
+                    "Apoio Express",
+                    menuApoioExpress,
+                    "Limpeza e manutenção de pequenos negócios",
+                    "express"
+                ],
+
+                [
                     "Contratar serviço já cotado",
                     contratarServico,
                     "Aprovação de proposta comercial",
@@ -379,6 +388,9 @@
 
                 }, "Solicitação detalhada de serviços", "cotacao"],
 
+                ["Orçamento Apoio Express", menuApoioExpress,
+                    "Limpeza avulsa e manutenção preventiva", "express"],
+
                 ["Solicitar pelo WhatsApp", function () {
 
                     abrirWhatsApp(
@@ -400,6 +412,9 @@
             mensagem("Selecione o serviço ambiental de seu interesse.");
 
             opcoes([
+
+                ["Apoio Express", menuApoioExpress,
+                    "Atendimento para pequenos estabelecimentos", "express"],
 
                 ["Caminhão auto-vácuo", function () {
 
@@ -483,6 +498,125 @@
 
                 ["Voltar aos serviços", menuServicos, "", "voltar"],
 
+                ["Voltar ao menu principal", menuPrincipal, "", "inicio"]
+
+            ]);
+
+        }
+
+        /* APOIO EXPRESS */
+
+        function menuApoioExpress() {
+
+            mensagem(
+                "A Apoio Express oferece apoio de limpeza e manutenção ambiental " +
+                "para oficinas, lava-rápidos, restaurantes e outros pequenos negócios. " +
+                "Os serviços são avaliados conforme as condições de acesso, " +
+                "o resíduo e a viabilidade operacional."
+            );
+
+            opcoes([
+
+                ["Limpeza de caixa de gordura", function () {
+                    menuExpressServico("Limpeza de caixa de gordura",
+                        "Limpeza manual de caixas acessíveis, quando adequada e segura; " +
+                        "serviços avulsos ou programados.");
+                }, "Restaurantes, padarias e cozinhas", "express"],
+
+                ["Caixa separadora de água e óleo", function () {
+                    menuExpressServico("Caixa separadora de água e óleo",
+                        "Avaliação de limpeza e manutenção de caixas separadoras, " +
+                        "com recolhimento, transporte e destinação conforme a necessidade.");
+                }, "Oficinas, lava-rápidos e centros automotivos", "express"],
+
+                ["Desentupimento básico", function () {
+                    menuExpressServico("Desentupimento básico",
+                        "Avaliamos obstruções simples em ralos e pontos acessíveis. " +
+                        "Casos que exigem equipamentos especiais são orçados separadamente.");
+                }, "Obstruções simples, sob avaliação", "express"],
+
+                ["Limpeza manual de drenagem", function () {
+                    menuExpressServico("Limpeza manual de drenagem",
+                        "Apoio à manutenção de canaletas e pontos de drenagem acessíveis, " +
+                        "conforme condições de execução.");
+                }, "Canaletas e pontos acessíveis", "express"],
+
+                ["Outros serviços e manutenção", menuExpressOutros,
+                    "Coleta, avaliação, documentos e planos", "documento"],
+
+                ["Conhecer a Apoio Express", function () {
+                    acessarPagina("apoio-express.html");
+                }, "Página completa de serviços e orçamento", "consulta"],
+
+                ["Solicitar orçamento Express", function () {
+                    acessarPagina("apoio-express.html#orcamento");
+                }, "Preencher formulário no site", "cotacao"],
+
+                ["Voltar ao menu principal", menuPrincipal, "", "voltar"]
+
+            ]);
+
+        }
+
+        function menuExpressOutros() {
+
+            mensagem("Escolha o atendimento complementar que sua empresa necessita.");
+
+            opcoes([
+
+                ["Coleta de pequenos volumes", function () {
+                    menuExpressServico("Coleta de pequenos volumes",
+                        "Avaliamos pequenos volumes e a disponibilidade de parceiros habilitados, " +
+                        "conforme a classificação dos resíduos e a logística.");
+                }, "Coleta e destinação sob orçamento", "truck"],
+
+                ["Manutenção programada", function () {
+                    menuExpressServico("Manutenção programada",
+                        "Podemos elaborar uma proposta de manutenção periódica, " +
+                        "com frequência adequada às necessidades do estabelecimento.");
+                }, "Serviços recorrentes sob consulta", "contrato"],
+
+                ["Avaliação ambiental preventiva", function () {
+                    menuExpressServico("Avaliação ambiental preventiva",
+                        "Levantamento inicial visual e documental para identificar " +
+                        "necessidades de atendimento. Uma visita será combinada e orçada.");
+                }, "Identificação das necessidades do local", "consulta"],
+
+                ["Gestão documental", function () {
+                    menuExpressServico("Gestão documental",
+                        "Suporte administrativo à organização de documentos e vencimentos " +
+                        "ambientais, quando aplicáveis.");
+                }, "MTR, CADRI e certificados", "documento"],
+
+                ["Voltar à Apoio Express", menuApoioExpress, "", "voltar"],
+                ["Voltar ao menu principal", menuPrincipal, "", "inicio"]
+
+            ]);
+
+        }
+
+        function menuExpressServico(servico, descricao) {
+
+            mensagem(descricao + " O atendimento é confirmado após avaliação comercial e operacional.");
+
+            opcoes([
+
+                ["Solicitar pelo WhatsApp", function () {
+                    abrirWhatsApp(
+                        "Olá! Gostaria de solicitar um orçamento da Apoio Express." +
+                        "\n\nServiço: " + servico +
+                        "\nEstabelecimento:" +
+                        "\nCidade:" +
+                        "\nDetalhes:" +
+                        "\n\nOrigem: Assistente Virtual Apoio Express"
+                    );
+                }, "Mensagem com o serviço selecionado", "chat"],
+
+                ["Preencher formulário Express", function () {
+                    acessarPagina("apoio-express.html#orcamento");
+                }, "Selecione o serviço e informe os dados no formulário", "cotacao"],
+
+                ["Voltar à Apoio Express", menuApoioExpress, "", "voltar"],
                 ["Voltar ao menu principal", menuPrincipal, "", "inicio"]
 
             ]);
@@ -693,4 +827,4 @@
 
 })();
 
-/* FIM DO ASSISTENTE VIRTUAL V3 PREMIUM */
+/* FIM DO ASSISTENTE VIRTUAL V3.1 PREMIUM — APOIO EXPRESS */
