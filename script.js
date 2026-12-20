@@ -305,3 +305,91 @@ cidadeOutroInput.style.display = 'none';
 cidadeOutroInput.required = false;
 cidadeOutroInput.value = '';
 });
+
+/* =========================================
+   APOIO - ASSISTENTE VIRTUAL GLOBAL V3.1
+   ========================================= */
+
+;(function () {
+  "use strict";
+
+  function instalarAssistenteGlobal() {
+
+    const antigos = document.querySelectorAll(
+      "a.whatsapp-float"
+    );
+
+    if (!antigos.length) return;
+
+    function removerAntigos() {
+      if (document.getElementById("apoio-chat-abrir")) {
+        antigos.forEach(function (botao) {
+          botao.remove();
+        });
+      }
+    }
+
+    if (document.getElementById("apoio-assistente")) {
+      removerAntigos();
+      return;
+    }
+
+    function carregarAssistente() {
+
+      const existente = document.querySelector(
+        'script[src*="assistente-apoio.js"]'
+      );
+
+      if (existente) {
+        existente.addEventListener(
+          "load", removerAntigos, { once: true }
+        );
+        removerAntigos();
+        return;
+      }
+
+      const js = document.createElement("script");
+
+      js.src = "assistente-apoio.js?v=3.1";
+      js.onload = removerAntigos;
+
+      document.head.appendChild(js);
+    }
+
+    const cssExistente = document.querySelector(
+      'link[href*="assistente-apoio.css"]'
+    );
+
+    if (cssExistente) {
+
+      if (cssExistente.sheet) {
+        carregarAssistente();
+      } else {
+        cssExistente.addEventListener(
+          "load", carregarAssistente, { once: true }
+        );
+      }
+
+    } else {
+
+      const css = document.createElement("link");
+
+      css.rel = "stylesheet";
+      css.href = "assistente-apoio.css?v=3";
+      css.onload = carregarAssistente;
+
+      document.head.appendChild(css);
+    }
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener(
+      "DOMContentLoaded", instalarAssistenteGlobal
+    );
+  } else {
+    instalarAssistenteGlobal();
+  }
+
+})();
+
+/* FIM DO ASSISTENTE VIRTUAL GLOBAL */
